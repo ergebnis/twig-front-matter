@@ -4,13 +4,13 @@
 
 The following versions of `ergebnis/twig-front-matter` have active support:
 
-- `^1.7.0`
+- `^1.7.1`
 
 ## Unsupported Versions
 
 The following versions of `ergebnis/twig-front-matter` have reached their end of life:
 
-- `<1.7.0`
+- `<1.7.1`
 
 ## Reporting a Vulnerability
 
