@@ -54,3 +54,9 @@ parameters:
 			count: 2
 			path: test/Unit/Converter/ToSingleAssignmentFrontMatterConverterTest.php
 
+		-
+			message: '#^Importing a variable into a closure by reference should not be used\.$#'
+			identifier: ergebnis.noAssignByReference
+			count: 2
+			path: test/Unit/Expression/ValueTest.php
+
