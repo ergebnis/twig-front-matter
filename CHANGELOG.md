@@ -8,6 +8,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 
 For a full diff see [`1.7.0...main`][1.7.0...main].
 
+### Fixed
+
+- Required `twig/twig:^3.32.1` ([#620]), by [@localheinz]
+
 ## [`1.7.0`][1.7.0]
 
 For a full diff see [`1.6.0...1.7.0`][1.6.0...1.7.0].
@@ -162,5 +166,6 @@ For a full diff see [`7039e81...1.0.0`][7039e81...1.0.0].
 [#579]: https://github.com/ergebnis/twig-front-matter/pull/579
 [#584]: https://github.com/ergebnis/twig-front-matter/pull/584
 [#585]: https://github.com/ergebnis/twig-front-matter/pull/585
+[#620]: https://github.com/ergebnis/twig-front-matter/pull/620
 
 [@localheinz]: https://github.com/localheinz
