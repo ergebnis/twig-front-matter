@@ -42,8 +42,8 @@ final class AssignmentTest extends Framework\TestCase
         );
 
         $expected = <<<TWIG
-{% set {$name->toString()} = {$value->toString()} %}
-TWIG;
+            {% set {$name->toString()} = {$value->toString()} %}
+            TWIG;
 
         self::assertSame($expected, $assignment->toString());
     }
@@ -62,8 +62,8 @@ TWIG;
         );
 
         $expected = <<<TWIG
-{% set {$name->toString()} = {$value->toString()} %}
-TWIG;
+            {% set {$name->toString()} = {$value->toString()} %}
+            TWIG;
 
         self::assertSame($expected, $assignment->toString());
     }
@@ -86,8 +86,8 @@ TWIG;
         );
 
         $expected = <<<TWIG
-{% set {$name->toString()} = {$name->toString()} is defined ? {$name->toString()}|merge({$value->toString()}) : {$value->toString()} %}
-TWIG;
+            {% set {$name->toString()} = {$name->toString()} is defined ? {$name->toString()}|merge({$value->toString()}) : {$value->toString()} %}
+            TWIG;
 
         self::assertSame($expected, $assignment->toString());
     }
@@ -106,8 +106,8 @@ TWIG;
         );
 
         $expected = <<<TWIG
-{% set {$name->toString()} = {$name->toString()} is defined ? {$name->toString()} : {$value->toString()} %}
-TWIG;
+            {% set {$name->toString()} = {$name->toString()} is defined ? {$name->toString()} : {$value->toString()} %}
+            TWIG;
 
         self::assertSame($expected, $assignment->toString());
     }

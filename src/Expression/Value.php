@@ -56,8 +56,8 @@ final class Value
          */
         if ($this->raw instanceof \DateTimeInterface) {
             return <<<TWIG
-({$this->raw->getTimestamp()}|date_modify('0sec'))
-TWIG;
+                ({$this->raw->getTimestamp()}|date_modify('0sec'))
+                TWIG;
         }
 
         if (\is_array($this->raw)) {
@@ -78,8 +78,8 @@ TWIG;
                 $value = self::fromRaw($raw);
 
                 $keyValuePairs[] = <<<TWIG
-{$name}: {$value->toString()}
-TWIG;
+                    {$name}: {$value->toString()}
+                    TWIG;
             }
 
             $twig = \implode(
@@ -88,8 +88,8 @@ TWIG;
             );
 
             return <<<TWIG
-{ {$twig} }
-TWIG;
+                { {$twig} }
+                TWIG;
         }
 
         $json = \json_encode(

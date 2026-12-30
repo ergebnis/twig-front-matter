@@ -23,23 +23,23 @@ final class NullFrontMatterConverterTest extends Framework\TestCase
     public function testConvertReturnsEmptyString(): void
     {
         $yaml = <<<'YAML'
-foo: bar
-number: 1234
-pi: 3.14159
-date: 2016-05-27
-empty: ~
-invalid-key: "hmm"
-multiline: |
-  Multiple
-  Line
-  String
-object:
-  key: value
-  datetime: 2020-11-12 12:54:12
-  values:
-    - one
-    - two
-YAML;
+            foo: bar
+            number: 1234
+            pi: 3.14159
+            date: 2016-05-27
+            empty: ~
+            invalid-key: "hmm"
+            multiline: |
+              Multiple
+              Line
+              String
+            object:
+              key: value
+              datetime: 2020-11-12 12:54:12
+              values:
+                - one
+                - two
+            YAML;
 
         $data = Yaml\Yaml::parse(
             $yaml,

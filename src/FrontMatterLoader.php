@@ -66,10 +66,10 @@ final class FrontMatterLoader implements Loader\LoaderInterface
         );
 
         $content = <<<TWIG
-{$frontMatterConvertedToTwigAssignments}
-{% line {$lines} %}
-{$bodyMatter}
-TWIG;
+            {$frontMatterConvertedToTwigAssignments}
+            {% line {$lines} %}
+            {$bodyMatter}
+            TWIG;
 
         return new Source(
             $content,

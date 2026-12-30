@@ -44,18 +44,18 @@ final class Assignment
 
         if ($this->force) {
             return <<<TWIG
-{% set {$name} = {$value} %}
-TWIG;
+                {% set {$name} = {$value} %}
+                TWIG;
         }
 
         if ($this->value->isMergeable()) {
             return <<<TWIG
-{% set {$name} = {$name} is defined ? {$name}|merge({$value}) : {$value} %}
-TWIG;
+                {% set {$name} = {$name} is defined ? {$name}|merge({$value}) : {$value} %}
+                TWIG;
         }
 
         return <<<TWIG
-{% set {$name} = {$name} is defined ? {$name} : {$value} %}
-TWIG;
+            {% set {$name} = {$name} is defined ? {$name} : {$value} %}
+            TWIG;
     }
 }
