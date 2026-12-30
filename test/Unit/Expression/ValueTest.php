@@ -84,8 +84,8 @@ final class ValueTest extends Framework\TestCase
         $value = Expression\Value::fromRaw($raw);
 
         $expected = <<<'TWIG'
-{ "bool-false": false, "bool-true": true, "dateTime": (1610817171|date_modify('0sec')), "float": 3.14159, "int": 9000, "null": null, "string": "foo" }
-TWIG;
+            { "bool-false": false, "bool-true": true, "dateTime": (1610817171|date_modify('0sec')), "float": 3.14159, "int": 9000, "null": null, "string": "foo" }
+            TWIG;
 
         self::assertSame($expected, $value->toString());
         self::assertTrue($value->isMergeable());
@@ -98,8 +98,8 @@ TWIG;
         $value = Expression\Value::fromRaw($raw);
 
         $expected = <<<TWIG
-({$raw->getTimestamp()}|date_modify('0sec'))
-TWIG;
+            ({$raw->getTimestamp()}|date_modify('0sec'))
+            TWIG;
 
         self::assertSame($expected, $value->toString());
         self::assertFalse($value->isMergeable());
@@ -112,8 +112,8 @@ TWIG;
         $value = Expression\Value::fromRaw($raw);
 
         $expected = <<<TWIG
-({$raw->getTimestamp()}|date_modify('0sec'))
-TWIG;
+            ({$raw->getTimestamp()}|date_modify('0sec'))
+            TWIG;
 
         self::assertSame($expected, $value->toString());
         self::assertFalse($value->isMergeable());
@@ -150,8 +150,8 @@ TWIG;
         $value = Expression\Value::fromRaw($raw);
 
         $expected = <<<TXT
-"{$raw}"
-TXT;
+            "{$raw}"
+            TXT;
 
         self::assertSame($expected, $value->toString());
         self::assertFalse($value->isMergeable());
@@ -171,8 +171,8 @@ TXT;
         $value = Expression\Value::fromRaw($raw);
 
         $expected = <<<TXT
-"{$raw}"
-TXT;
+            "{$raw}"
+            TXT;
 
         self::assertSame($expected, $value->toString());
         self::assertFalse($value->isMergeable());
@@ -193,8 +193,8 @@ TXT;
 
         $source = new Source(
             <<<TWIG
-{% set foo = {$value->toString()} %}
-TWIG,
+                {% set foo = {$value->toString()} %}
+                TWIG,
             'template.html.twig',
         );
 
@@ -231,8 +231,8 @@ TWIG,
         $environment = new Environment(
             new Loader\ArrayLoader([
                 'template.html.twig' => <<<TWIG
-{% set foo = {$value->toString()} %}{{ foo }}
-TWIG,
+                    {% set foo = {$value->toString()} %}{{ foo }}
+                    TWIG,
             ]),
             [
                 'autoescape' => false,
@@ -322,8 +322,8 @@ TWIG,
         $environment = new Environment(
             new Loader\ArrayLoader([
                 'template.html.twig' => <<<TWIG
-{% set foo = {$value->toString()} %}{{ foo }}
-TWIG,
+                    {% set foo = {$value->toString()} %}{{ foo }}
+                    TWIG,
             ]),
             [
                 'autoescape' => false,
@@ -350,8 +350,8 @@ TWIG,
         $environment = new Environment(
             new Loader\ArrayLoader([
                 'template.html.twig' => <<<TWIG
-{% set foo = {$value->toString()} %}{{ foo|json_encode|raw }}
-TWIG,
+                    {% set foo = {$value->toString()} %}{{ foo|json_encode|raw }}
+                    TWIG,
             ]),
             [
                 'autoescape' => false,
@@ -396,8 +396,8 @@ TWIG,
 
         $environment = new Environment(new Loader\ArrayLoader([
             'template.html.twig' => <<<TWIG
-{% set foo = {$value->toString()} %}{{ foo }}
-TWIG,
+                {% set foo = {$value->toString()} %}{{ foo }}
+                TWIG,
         ]));
 
         $rendered = $environment->render('template.html.twig');
@@ -429,8 +429,8 @@ TWIG,
 
         $environment = new Environment(new Loader\ArrayLoader([
             'template.html.twig' => <<<TWIG
-{% set foo = {$value->toString()} %}{{ foo is same as(foo) ? 'number' : 'not-a-number' }}
-TWIG,
+                {% set foo = {$value->toString()} %}{{ foo is same as(foo) ? 'number' : 'not-a-number' }}
+                TWIG,
         ]));
 
         $rendered = $environment->render('template.html.twig');
@@ -446,8 +446,8 @@ TWIG,
         $value = Expression\Value::fromRaw($raw);
 
         $expected = <<<TXT
-"{$raw}"
-TXT;
+            "{$raw}"
+            TXT;
 
         self::assertSame($expected, $value->toString());
         self::assertFalse($value->isMergeable());

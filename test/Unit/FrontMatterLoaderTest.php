@@ -109,8 +109,8 @@ final class FrontMatterLoaderTest extends Framework\TestCase
 
         $originalSource = new Source(
             <<<'TWIG'
-{{ foo }}
-TWIG
+                {{ foo }}
+                TWIG
             ,
             $name,
         );
@@ -140,14 +140,14 @@ TWIG
 
         $originalSource = new Source(
             <<<'TWIG'
----
-foo: bar
-baz:
-  - qux
-  - quz
----
-{{ foo }}
-TWIG
+                ---
+                foo: bar
+                baz:
+                  - qux
+                  - quz
+                ---
+                {{ foo }}
+                TWIG
             ,
             $name,
             $path,
@@ -169,11 +169,11 @@ TWIG
         $source = $frontMatterLoader->getSourceContext($name);
 
         $code = <<<'TWIG'
-{% set foo = foo is defined ? foo : "bar" %}
-{% set baz = baz is defined ? baz|merge({ 0: "qux", 1: "quz" }) : { 0: "qux", 1: "quz" } %}
-{% line 6 %}
-{{ foo }}
-TWIG;
+            {% set foo = foo is defined ? foo : "bar" %}
+            {% set baz = baz is defined ? baz|merge({ 0: "qux", 1: "quz" }) : { 0: "qux", 1: "quz" } %}
+            {% line 6 %}
+            {{ foo }}
+            TWIG;
 
         self::assertSame($code, $source->getCode());
         self::assertSame($name, $source->getName());
